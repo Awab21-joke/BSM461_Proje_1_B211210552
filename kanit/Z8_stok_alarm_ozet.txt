@@ -1,0 +1,57 @@
+﻿Z8 - AKIS SORUSU 2: KRITIK STOK ALARMI
+============================================================
+Grup: B211210552
+Senaryo: satis
+Run ID: 1e95708c457f
+
+Soru:
+Hangi urunlerin guncel stok miktari kritik seviyededir?
+
+Yontem:
+500 urunun baslangic stok bilgisi S3'ten okunmustur.
+Satis olaylari stogu azaltir.
+Iade ve stok girisi olaylari stogu artirir.
+Kritik stok esigi 10 olarak belirlenmistir.
+Kafka partition sayisi: 3
+Spark trigger: 10 saniye
+Watermark: 2 dakika
+Output mode: update
+
+Test sonuclari:
+Gonderilen kontrollu olay: 3
+Olusturulan alarm: 3
+
+Urun 1: 81 - 76 = 5
+Urun 2: 122 - 117 = 5
+Urun 3: 163 - 158 = 5
+
+Ortalama alarm gecikmesi: 21.679 saniye
+Maksimum Kafka-alarm gecikmesi: 21.679 saniye
+Maksimum olay-alarm gecikmesi: 21.680 saniye
+SLA siniri: 120 saniye
+SLA asimi: 0
+
+Stok hesaplama kontrolu: BASARILI
+Alarm sayisi kontrolu: BASARILI
+Olculen alarm SLA kontrolu: BASARILI
+S3 cikti kontrolu: BASARILI
+
+Sinirlamalar:
+Kritik stok esigi senaryoda belirtilmedigi icin 10 secilmistir.
+Stok magazaya gore degil, urun bazinda hesaplanmistir.
+Test 3 kontrollu satis olayi ile gerceklestirilmistir.
+Normal ve tepe yuk altinda alarm SLA olculmemistir.
+Alarm dosyasinin son yazim suresi gecikme olcumune dahil degildir.
+Batch suresi 16.822 saniye olup 10 saniyelik trigger asilmistir.
+
+Checkpoint:
+s3a://islenmis/_checkpoint/z8_stok_alarm/1e95708c457f/
+
+Cikti:
+s3a://islenmis/z8/stok_alarm/1e95708c457f/
+
+Kanit dosyalari:
+Z8_stok_alarm.txt
+Z8_stok_alarm_uretici.txt
+Z8_stok_alarm_kontrol.txt
+============================================================

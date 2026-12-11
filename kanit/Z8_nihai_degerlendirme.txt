@@ -1,0 +1,125 @@
+﻿Z8 - AKIS ISLEME NIHAI DEGERLENDIRME
+============================================================
+Grup: B211210552
+Senaryo: satis
+
+1. MIMARI KARARLAR
+------------------------------------------------------------
+Kafka partition sayisi: 3
+Kafka replication factor: 1
+Kafka key: urun_id
+Producer acks: all
+Producer idempotence: true
+Spark shuffle partition: 8
+Trigger: 10 saniye (performans ve SLA testleri)
+Window: 1 dakika
+Watermark: 2 dakika
+Checkpoint: S3
+Cikti formati: Parquet
+
+2. NORMAL VE TEPE YUK TESTLERI
+------------------------------------------------------------
+Normal yuk: 200 olay/s
+Gonderilen olay: 12000
+Islenen olay: 12000
+Agirlikli isleme hizi: 270.76 olay/s
+Ortalama batch suresi: 6331.43 ms
+Maksimum batch suresi: 7374 ms
+Son Kafka lag: 0
+
+Tepe yuk: 800 olay/s
+Gonderilen olay: 48000
+Islenen olay: 48000
+Agirlikli isleme hizi: 903.39 olay/s
+Ortalama batch suresi: 7590.43 ms
+Maksimum batch suresi: 10957 ms
+Son Kafka lag: 0
+
+3. WATERMARK DENEYLERI
+------------------------------------------------------------
+Watermark: 2 dakika
+Gec veri parametresi: %1 ve %30
+Her deneyde gonderilen asil olay: 36000
+Her deneyde flush olayi: 2
+Her deneyde sayilan asil olay: 36000
+
+%1 gec veri kaybi: %0
+%30 gec veri kaybi: %0
+Senaryo kayip siniri: %0.1
+
+Her iki deneyde kayip hedefi saglanmistir.
+Flush olaylari asil olay sayimina dahil edilmemistir.
+Gercek gec olay sayisi ayrica olculmemistir.
+
+4. AKIS SORUSU 1 - TOP10
+------------------------------------------------------------
+Her dakika satis tutarina gore en cok satan
+10 urun hesaplanmistir.
+
+Test olayi: 12
+Top10 kayit sayisi: 10
+Top10 satis toplami: 7500 TL
+Olay-cevap gecikmesi: 20.865 saniye
+SLA siniri: 120 saniye
+Siralama kontrolu: BASARILI
+S3 cikti kontrolu: BASARILI
+
+5. AKIS SORUSU 2 - STOK ALARMI
+------------------------------------------------------------
+Baslangic stok kaydi: 500
+Kritik stok esigi: 10
+Kontrollu test olayi: 3
+Olusturulan alarm: 3
+Maksimum olay-alarm gecikmesi: 21.680 saniye
+SLA siniri: 120 saniye
+SLA asimi: 0
+S3 cikti kontrolu: BASARILI
+
+6. CHECKPOINT RECOVERY
+------------------------------------------------------------
+Spark yeniden baslatma deneyi yapilmistir.
+Checkpoint kullanilarak akis devam ettirilmistir.
+Cikti ve olay sayilari kontrol edilmistir.
+
+7. TESLIM GARANTISI VE SINIRLAMALAR
+------------------------------------------------------------
+Kafka idempotent producer tekrar riskini azaltir.
+Kafka offsetleri ve Spark checkpoint kurtarmayi destekler.
+Olay kimligi ve olay zamani ile deduplication uygulanir.
+
+Replication factor 1 nedeniyle broker kaybina
+karsi yuksek erisilebilirlik saglanmaz.
+
+Tum sistem icin kosulsuz exactly-once garantisi
+iddia edilmemektedir.
+
+Top10 driver bellegi yeniden baslatma sonrasinda
+otomatik olarak kurtarilmaz.
+
+Stok alarmi ve Top10 SLA testleri kontrollu
+olaylarla yapilmistir. Normal ve tepe yuk altinda
+bu iki sorgunun SLA degerleri ayrica olculmemistir.
+
+Stok alarm dosyasinin son yazim suresi alarm
+gecikmesi olcumune dahil degildir.
+
+Append modu kesinlesmis pencere sonucunu bekler.
+Update modu erken ve degisebilir sonuc saglar.
+
+120 saniyelik SLA ile 2 dakikalik gec veri
+toleransi arasindaki celiski nedeniyle erken
+sonuc ve sonradan guncelleme yaklasimi secilmistir.
+
+8. SONUC
+------------------------------------------------------------
+Normal ve tepe yuk deneylerinde tum gonderilen
+olaylar Spark tarafindan okunmustur.
+
+Kontrollu watermark deneylerinde veri kaybi yoktur.
+
+Iki akis sorusu icin kontrollu testlerde olculen
+cevap sureleri 120 saniyenin altindadir.
+
+Uretim ortaminda daha uzun sureli yuk, hata ve
+SLA deneyleri gereklidir.
+============================================================

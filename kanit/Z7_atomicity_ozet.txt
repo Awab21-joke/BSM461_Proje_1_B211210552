@@ -1,0 +1,145 @@
+﻿Z7 - ATOMICITY DENEYI
+============================================================
+
+Grup: B211210552
+Senaryo: satis
+Tarih: 07.12.2026
+Run ID: 392fa7e59408
+
+1. DENEYIN AMACI
+
+Parquet ve Delta Lake tablolarinda overwrite islemi
+sirasinda meydana gelen beklenmedik bir kesintinin
+mevcut veriler uzerindeki etkisini incelemek.
+
+2. DENEY YONTEMI
+
+Her iki format icin 100000 kayitlik baslangic tablosu
+olusturulmustur.
+
+Baslangic ID toplami: 4999950000
+Baslangic Delta version: 0
+
+Her iki tabloya 3000000 yeni kayit overwrite
+modunda yazilmaya calisilmistir.
+
+Yazma cagrisi baslatildiktan 25 saniye sonra Spark JVM
+ve Python surecleri SIGKILL ile durdurulmustur.
+
+Deneyler ayri S3 dizinlerinde gerceklestirilmistir.
+
+3. PARQUET SONUCLARI
+
+Baslangic kayit sayisi: 100000
+Yazilmak istenen kayit sayisi: 3000000
+Kesinti suresi: 25 saniye
+
+Kesinti sonrasi S3 nesne sayisi: 10
+Parquet dosya sayisi: 10
+Toplam boyut: 3.8553 MiB
+
+Tum dosyalar _temporary dizini altinda kalmistir.
+
+Tablo okuma: BASARISIZ
+Hata tipi: AnalysisException
+Hata: UNABLE_TO_INFER_SCHEMA
+
+Eski tablo normal Parquet okuma yoluyla
+erisilebilir durumda kalmamistir.
+
+4. DELTA LAKE SONUCLARI
+
+Baslangic kayit sayisi: 100000
+Yazilmak istenen kayit sayisi: 3000000
+Kesinti suresi: 25 saniye
+
+Kesinti sonrasi S3 nesne sayisi: 10
+Parquet dosya sayisi: 8
+Toplam boyut: 0.6377 MiB
+
+Tablo okuma: BASARILI
+Kayit sayisi: 100000
+Benzersiz ID sayisi: 100000
+ID toplami: 4999950000
+Eski kayit sayisi: 100000
+Yeni kayit sayisi: 0
+Guncel Delta version: 0
+
+Eski tablo kontrolleri: BASARILI
+Version 0 korundu: True
+
+5. KARSILASTIRMA
+
+Parquet:
+- Kesinti sonrasi tablo okunamamistir.
+- Gecici dosyalar S3 uzerinde kalmistir.
+- Eski tablonun erisilebilirligi korunamamistir.
+
+Delta Lake:
+- Kesinti sonrasi tablo okunabilmistir.
+- 100000 eski kayit korunmustur.
+- Yeni bir transaction commit olusmamistir.
+- Version 0 korunmustur.
+- Kayit sayisi, benzersiz ID ve ID toplami
+  kontrolleri basarili olmustur.
+
+6. TEKNIK DEGERLENDIRME
+
+Parquet tek basina tablo seviyesinde transaction
+log mekanizmasi sunmaz. Overwrite islemi sirasinda
+meydana gelen kesinti, mevcut tablonun erisilemez
+hale gelmesine neden olabilmektedir.
+
+Delta Lake transaction log kullanarak okuyuculara
+commit edilmis tablo surumunu sunar.
+
+Bu deneyde tamamlanmayan overwrite islemi yeni
+bir Delta surumu olusturmamistir. Okuyucular
+version 0 uzerinden eski verilere erisebilmistir.
+
+7. DENEYIN SINIRLILIKLARI
+
+Her iki deneyde kesinti yazma cagrisindan 25 saniye
+sonra uygulanmistir. Ancak formatlarin ic yazma
+asamalarinin ayni oldugu garanti edilmemektedir.
+
+Parquet deneyinde gecici veri dosyalari gozlenmistir.
+Delta deneyinde yeni veri dosyalari gozlenmemistir.
+
+Bu nedenle deney, ayni ic yazma asamasinda kesinti
+uygulandigini veya tum hata senaryolarinda atomiklik
+garantisi saglandigini tek basina kanitlamaz.
+
+Delta tablosunun korundugu kayit sayisi, benzersiz
+ID, ID toplami, veri surumu ve transaction log
+kontrolleriyle dogrulanmistir.
+
+Deney tek dugumlu egitim ortami uzerinde yapilmistir.
+
+8. KANIT DOSYALARI
+
+Z7_atomicity_hazirlik_v2.txt
+Z7_atomicity_parquet_kesinti_v2.txt
+Z7_atomicity_parquet_kontrol.txt
+Z7_atomicity_delta_kesinti.txt
+Z7_atomicity_delta_kontrol.txt
+Z7_atomicity_parquet_tam_yazma.txt
+Z7_delta.txt
+
+9. KULLANILAN PYTHON DOSYALARI
+
+is/atomicity_hazirlik.py
+is/atomicity_yazma.py
+is/atomicity_kontrol.py
+is/delta_yonetimi.py
+is/denetim_delta.py
+
+10. SONUC
+
+Gerceklestirilen kesinti deneyinde Delta Lake
+mevcut tablo surumunu korurken Parquet tablosu
+normal okuma yoluyla erisilemez hale gelmistir.
+
+Bu sonuc, transaction log tabanli tablo yonetiminin
+veri tutarliligi ve guvenilirligi acisindan
+sagladigi avantaji gostermektedir.

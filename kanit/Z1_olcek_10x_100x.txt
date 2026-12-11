@@ -1,0 +1,85 @@
+﻿Z1 - OLCEKLEME VE KAPASITE PLANLAMASI
+
+Grup: B211210552
+Senaryo: satis
+
+1. OLCULEN VERI
+
+Ham olay sayisi: 100000
+Ham veri boyutu: 15398203 byte
+Ortalama olay boyutu: 153.98203 byte
+
+2. OLCEKLEME
+
+Metrik                 1x          10x          100x
+Normal olay/s          200         2000         20000
+Tepe olay/s            800         8000         80000
+Gunluk olay            17280000    172800000    1728000000
+30 gunluk olay         518400000   5184000000   51840000000
+Gunluk JSON GB         2.66        26.61        266.08
+30 gunluk JSON GB      79.82       798.24       7982.43
+Normal ag Mbps         0.246       2.464        24.637
+Tepe ag Mbps           0.985       9.855        98.548
+
+3. PARQUET ZSTD TAHMINI
+
+Z2 deneyinde yaklasik %93.17 alan tasarrufu
+olculmustur.
+
+Ayni sikistirma orani varsayilirsa:
+
+1x 30 gun: yaklasik 5.45 GB
+10x 30 gun: yaklasik 54.52 GB
+100x 30 gun: yaklasik 545.20 GB
+
+Bu degerler teorik tahmindir.
+Ham JSON saklama gereksiniminin yerine gecmez.
+
+4. KAPASITE KARARI
+
+Z8 normal yuk agirlikli isleme hizi:
+270.76 olay/s
+
+Z8 tepe yuk agirlikli isleme hizi:
+903.39 olay/s
+
+Mevcut ortam 200 olay/s normal ve
+800 olay/s tepe yuk deneylerini
+son lag sifir olacak sekilde tamamlamistir.
+
+10x normal yuk 2000 olay/s oldugundan
+mevcut olculen isleme hizinin uzerindedir.
+
+10x ve 100x yuk icin Kafka partition,
+broker, Spark executor ve depolama
+kapasitesi yeniden planlanmalidir.
+
+Olcekleme tetikleyicileri olarak:
+
+- Surekli artan Kafka consumer lag
+- Trigger suresini asan batch sureleri
+- 120 saniyeyi asan uyari gecikmesi
+- Yuksek CPU ve bellek kullanimi
+
+izlenmelidir.
+
+5. SINIRLILIKLAR
+
+10x ve 100x yuk testleri yapilmamistir.
+Hesaplar teorik kapasite tahminidir.
+
+Z8 isleme hizlari kesin maksimum
+sistem kapasitesi olarak yorumlanamaz.
+
+Ag hesaplarina protokol ek yuku dahil degildir.
+Depolama hesaplarina replication, checkpoint,
+metadata ve gecici dosyalar dahil degildir.
+
+GB ve TB ondalik birimlerdir.
+
+6. KANITLAR
+
+kanit/Z1_olcek.txt
+kanit/Z2_parquet.txt
+kanit/Z8_spark_performans_v2.txt
+kanit/Z8_spark_tepe.txt

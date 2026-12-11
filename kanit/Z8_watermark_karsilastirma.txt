@@ -1,0 +1,56 @@
+﻿Z8 - WATERMARK KARSILASTIRMA TESTI
+========================================
+Grup: B211210552
+Senaryo: satis
+Kafka partition: 3
+Uretim hizi: 200 olay/s
+Uretim suresi: 180 saniye
+Watermark: 120 saniye
+Pencere: 60 saniye
+Trigger: 10 saniye
+Maksimum gecikme: 120 saniye
+
+TEST 1 - %1 GECIKME
+Run ID: 892326fcc268
+Gonderilen olay: 36000
+Flush olayi: 2
+Toplam input: 36002
+Cikti satir sayisi: 1939
+Cikti olay sayisi: 36000
+Kafka lag: 0
+Watermark dropped: 0
+Duplicate dropped: 0
+Kayip olay: 0
+Kayip orani: %0.00
+
+TEST 2 - %30 GECIKME
+Run ID: 69d7d99949ff
+Gonderilen olay: 36000
+Flush olayi: 2
+Toplam input: 36002
+Cikti satir sayisi: 2368
+Cikti olay sayisi: 36000
+Kafka lag: 0
+Watermark dropped: 0
+Duplicate dropped: 0
+Kayip olay: 0
+Kayip orani: %0.00
+
+SONUC
+========================================
+Hedef maksimum kayip orani: %0.1
+Her iki testte olculen kayip: %0.00
+Kayip hedefi: BASARILI
+
+Gecikme orani %1'den %30'a cikarildiginda
+120 saniyelik watermark ile test edilen
+verilerde olay kaybi gozlenmemistir.
+
+Her testte iki yapay flush olayi kullanilmistir.
+Flush olaylari cikti olay sayisina dahil edilmemistir.
+%1 testinde checkpoint uzerinden devam edilmistir.
+%30 testinde flush ayni calismada yapilmistir.
+
+Gecikmeli olaylarin gercek sayisi olculmemistir.
+Gecikme oranlari uretici parametreleridir.
+Bu deney alarm gecikmesi SLA'sini kanitlamaz.

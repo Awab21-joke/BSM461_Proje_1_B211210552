@@ -1,0 +1,114 @@
+﻿Z2 - VERI FORMATLARI VE PUSHDOWN
+Grup: B211210552
+Senaryo: satis
+Spark: 3.5.3
+
+1. VERI FORMATI KARSILASTIRMASI
+
+Format          Boyut MiB   Okuma(s)   Sorgu(s)
+JSON            14.68       9.208      1.877
+Uncompressed     4.48       0.408      0.568
+Snappy           1.82       0.560      0.526
+Zstd             1.00       0.284      0.342
+Gzip             1.13       0.869      1.612
+
+Tum formatlarda kayit sayisi: 100000
+
+Gzip boyutu: 1182938 bytes
+Gzip yazma suresi: 8.068 saniye
+Gzip sikistirma orani: 13.02x
+Gzip alan tasarrufu: %92.32
+Zstd alan tasarrufu: %93.17
+
+Zstd, olculen en dusuk depolama boyutunu
+ve sorgu suresini saglamistir.
+
+2. PROJECTION PUSHDOWN
+
+Tam tablo: 8 sutun
+Secilen sutunlar: 3
+Sutun sayisindaki azalma: %62.5
+
+Secilen sutunlar:
+urun_id, adet, birim_fiyat
+
+ReadSchema fiziksel planda yalnizca
+gerekli sutunlarin okundugunu gostermistir.
+
+Predicate ve projection birlikte:
+4 sutun okunmustur.
+tur sutunu filtre icin gereklidir.
+Sutun sayisindaki azalma: %50
+
+3. PREDICATE PUSHDOWN
+
+Filtreler:
+tur = satis
+urun_id = 1
+adet > 0
+
+PushedFilters fiziksel planda gorulmustur.
+
+Toplam kayit: 100000
+Filtrelenen sonuc: 15888
+Sonuctan elenen kayit: 84112
+Sonuctan elenen oran: %84.112
+Toplam satis: 27242162.64 TL
+
+4. DOGRULUK KONTROLU
+
+Pushdown acik sorgu: 4.349 saniye
+Pushdown kapali sorgu: 0.785 saniye
+
+Kayit kontrolu: True
+Tutar kontrolu: True
+
+Her iki sorgu ayni sonucu vermistir.
+
+5. SINIRLILIKLAR
+
+Gzip testi ayri Spark calismasinda yapilmistir.
+Gzip sirasinda Spark heartbeat ve
+NullPointerException mesajlari gorulmustur.
+Test buna ragmen tamamlanmistir.
+
+Tekrarli ve kontrollu performans olcumu
+yapilmamistir.
+
+Okuma suresi count islemi ile olculmustur.
+Bu islem tum sutunlarin okunmasini gerektirmez.
+
+Pushdown kapali planda da PushedFilters
+gorulmustur. Bu alan tek basina fiziksel
+veri atlama miktarini kanitlamaz.
+
+Ikinci sorgunun daha hizli olmasi cache,
+JIT veya baslangic maliyetleriyle ilgili
+olabilir. Nedeni kesin olarak olculmemistir.
+
+Elenen sonuc kayitlari, fiziksel olarak
+okunmayan kayitlar anlamina gelmez.
+
+Sutun sayisindaki azalma, byte cinsinden
+okuma tasarrufu olarak yorumlanmamalidir.
+
+6. SONUC
+
+Depolama boyutu ve mevcut sorgu olcumleri
+nedeniyle Zstd tercih edilmistir.
+
+Projection pushdown ReadSchema ile,
+predicate pushdown ise PushedFilters
+ile gosterilmistir.
+
+7. KANIT DOSYALARI
+
+kanit/Z2_parquet.txt
+kanit/Z2_gzip.txt
+kanit/explain-Z2-pushdown.txt
+
+8. KOD DOSYALARI
+
+is/parquet_karsilastirma.py
+is/parquet_ek_test.py
+is/parquet_pushdown.py

@@ -1,0 +1,15 @@
+Z10 - TOPLU ANALİZ BULGULARI
+Grup: B211210552
+Senaryo: Satış
+
+Veri kaynağı: MongoDB bsm461_satis
+
+GRAFİK 1 - MAĞAZA PERFORMANSI
+Mağaza 14, 28,241,829.06 TL net satış ile ilk sıradadır ve toplam net satışın %10.63'sini oluşturmaktadır.
+
+GRAFİK 2 - KATEGORİ KÂRLILIĞI
+gıda kategorisi, 25,591,839.34 TL brüt kâr ile ilk sıradadır ve toplam brüt kârın %26.14'sini oluşturmaktadır.
+
+Not: Grafikler mevcut toplu analiz sonuçlarına dayanmaktadır.
+Kategori sıralaması kâr marjına değil, toplam brüt kâra göre yapılmıştır.
+Finansal değerler grafik üretimi için Decimal128 biçiminden float biçimine dönüştürülmüştür.

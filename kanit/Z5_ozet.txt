@@ -1,0 +1,164 @@
+﻿Z5 - SPARK BATCH ANALIZ VE JOIN OPTIMIZASYONU
+
+Grup: B211210552
+Senaryo: satis
+Spark: 3.5.3
+
+1. VERI KAYNAKLARI
+
+Temiz satis kayitlari: 99604
+Urun tablosu: 500
+Magaza tablosu: 20
+
+2. PERFORMANS OLCUMLERI
+
+Deneme     SortMergeJoin(s)   BroadcastJoin(s)
+1          0.579              0.316
+2          0.561              0.356
+3          0.674              0.439
+Ortalama   0.605              0.370
+Medyan     0.579              0.356
+
+Performans katsayisi: 1.634x
+Ortalama sure azalmasi: yaklasik %38.8
+
+Her iki yontem icin isinma turu yapilmistir.
+Test sirasi degistirilerek sira etkisi
+azaltilmaya calisilmistir.
+
+3. SORT MERGE JOIN
+
+Iki SortMergeJoin operatoru kullanilmistir.
+
+Exchange 6:
+Satis verisinin urun_id ile 8 partition'a
+yeniden dagitilmasi.
+
+Exchange 13:
+Urun tablosunun urun_id ile 8 partition'a
+yeniden dagitilmasi.
+
+Exchange 17:
+Ilk join sonucunun magaza_id ile
+yeniden dagitilmasi.
+
+Exchange 24:
+Magaza tablosunun magaza_id ile
+yeniden dagitilmasi.
+
+Exchange 29:
+Kismi aggregate sonuclarinin
+SinglePartition ile birlestirilmesi.
+
+Toplam Exchange: 5
+Join icin shuffle Exchange: 4
+Son aggregate Exchange: 1
+
+4. BROADCAST HASH JOIN
+
+Iki BroadcastHashJoin operatoru kullanilmistir.
+
+BroadcastExchange 11:
+500 urunluk boyut tablosunun yayinlanmasi.
+
+BroadcastExchange 19:
+20 magazalik boyut tablosunun yayinlanmasi.
+
+Exchange 23:
+Son aggregate icin SinglePartition.
+
+Buyuk satis tablosunun join anahtarlarina
+gore shuffle edilmesi gerekmemistir.
+
+5. SPARK UI OLCUMLERI
+
+SortMergeJoin Job 22:
+Stages: 6
+Tasks: 26
+Shuffle Read: yaklasik 985.5 KiB
+Shuffle Write: yaklasik 985.5 KiB
+Job suresi: 0.4 saniye
+
+BroadcastJoin Job 25:
+Stages: 2
+Tasks: 8
+Shuffle Read: 532 B
+Shuffle Write: 532 B
+Job suresi: 0.1 saniye
+
+Karsilastirilan job'larda shuffle
+azalmasi yaklasik %99.947 olmustur.
+
+6. PUSHDOWN
+
+PushedFilters:
+IsNotNull(tur)
+IsNotNull(urun_id)
+EqualTo(tur,satis)
+EqualTo(urun_id,1)
+
+ReadSchema:
+adet, birim_fiyat, tur, urun_id
+
+Parquet okuyucusunda 4 veri sutunu
+gereklidir. Tarih partition sutunudur.
+Scan cikisinda tarih ile 5 sutun,
+son projection cikisinda 3 sutun vardir.
+
+7. DOGRULUK KONTROLU
+
+SortMergeJoin kayit: 99604
+BroadcastJoin kayit: 99604
+Kategori sayimi: 99604
+Magaza ID toplami: 996740
+
+Kayit kontrolu: True
+Sonuc kontrolu: True
+
+Maliyet toplamlari arasindaki cok kucuk
+fark kayan nokta aritmetiginden kaynaklanan
+yuvarlama farki ile uyumludur.
+
+8. SINIRLILIKLAR
+
+Testler cache kullanilarak yapilmistir.
+Her yontem icin uc olcum alinmistir.
+
+Adaptive Query Execution kapatilmistir.
+Otomatik broadcast kapatilmistir.
+Join stratejileri acikca belirtilmistir.
+
+Spark UI Job 25, BroadcastJoin sorgusunun
+ana job'udur. Ek broadcast job'lari vardir.
+
+Shuffle karsilastirmasi tum sorgunun
+ag trafigini temsil etmez.
+
+Olcumler yerel Docker ortaminda
+99604 kayit ile yapilmistir.
+Uretim ortamina dogrudan genellenemez.
+
+9. SONUC
+
+Kucuk urun ve magaza boyut tablolari
+nedeniyle BroadcastHashJoin secilmistir.
+
+Bu yontem mevcut deneyde daha dusuk
+sorgu suresi ve daha az shuffle saglamistir.
+
+Boyut tablolari buyurse executor bellek
+maliyeti yeniden degerlendirilmelidir.
+
+10. KANIT DOSYALARI
+
+kanit/explain-Z5-join.txt
+kanit/spark-ui-jobs.png
+kanit/spark-ui-sortmerge.png
+kanit/spark-ui-sortmerge-dag.png
+kanit/spark-ui-broadcast.png
+kanit/spark-ui-broadcast-dag.png
+
+11. KOD DOSYALARI
+
+is/batch_analiz.py
+is/batch_explain.py

@@ -1,0 +1,90 @@
+﻿Z9 - DASHBOARD VE CANLI VERI GORSELLESTIRME
+Grup: B211210552
+Senaryo: Satis
+
+1. KULLANILAN TEKNOLOJILER
+- Python
+- Streamlit
+- Plotly
+- Pandas
+- MongoDB
+- S3 / SeaweedFS
+- Apache Spark Structured Streaming
+
+2. VERI KAYNAKLARI
+Toplu analiz sonuclari MongoDB uzerinden okunur.
+Akis Top10 sonuclari S3 Parquet dosyalarindan okunur.
+Stok alarmlari Z8 kontrollu alarm testinden okunur.
+
+3. GUNCELLEME MEKANIZMASI
+Dashboard otomatik olarak 10 saniyede bir yenilenir.
+Top10 icin son tamamlanan batch okunur.
+Spark tetikleme araligi: 10 saniye.
+Olay penceresi: 1 dakika.
+Watermark: 2 dakika.
+
+4. TOPLU ANALIZ SONUCLARI
+Toplam satis: 277763634.15 TL
+Net satis: 265644484.81 TL
+Toplam brut kar: 97910161.77 TL
+Urun sayisi: 500
+Magaza sayisi: 20
+Kategori sayisi: 8
+
+5. CANLI AKIS TESTI
+Kafka konusu: satislar-dashboard
+Spark Run ID: c64e4e899327
+Toplam gonderilen olay: 24000
+Normal veri hizi: 200 olay/saniye
+
+Ilk 12000 olay birikmis veri olarak okunmustur.
+Ilk batch gecikmesi: 516.640 saniye.
+Bu batch 120 saniyelik SLA hedefini saglamamistir.
+
+Canli veri testindeki olculen gecikmeler:
+Batch 2: 13.198 saniye
+Batch 3: 15.867 saniye
+Batch 4: 10.817 saniye
+Batch 5: 8.572 saniye
+Batch 6: 17.903 saniye
+Batch 7: 31.330 saniye
+
+Canli batch sayisi: 6
+Basarili batch sayisi: 6
+En dusuk gecikme: 8.572 saniye
+En yuksek gecikme: 31.330 saniye
+SLA hedefi: 120 saniye
+
+6. STOK ALARMI
+Kritik stok esigi: 10 adet.
+Kontrollu testte alarm sayisi: 3
+Maksimum olculen gecikme: 21.679 saniye.
+Kontrollu testte SLA hedefi saglanmistir.
+
+7. SINIRLAMALAR
+Dashboard yenileme araligi, uctan uca gecikme
+garantisi degildir.
+Top10 sonuclari watermark tamamlanana kadar degisebilir.
+Stok alarm paneli gecmis kontrollu test sonuclarini
+gostermektedir.
+Stok alarm esigi proje tasarim karari olarak secilmistir.
+Alarm gecikmesi son alarm dosyasinin yazilma suresini
+icermez.
+Canli test normal yukte yapilmistir.
+Biriken verinin islenmesinde SLA asilmistir.
+
+8. KANIT DOSYALARI
+Z9_dashboard_genel.png
+Z9_dashboard_batch.png
+Z9_dashboard_top10.png
+Z9_dashboard_stok_alarm.png
+Z9_dashboard_teknik.png
+Z9_dashboard_akis_v4.txt
+Z9_dashboard_uretici.txt
+Z9_dashboard_canli_uretici.txt
+
+9. CALISTIRMA
+python -m streamlit run is/dashboard.py
+
+Dashboard adresi:
+http://localhost:8501

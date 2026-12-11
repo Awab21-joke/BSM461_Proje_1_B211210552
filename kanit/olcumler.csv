@@ -1,0 +1,112 @@
+﻿gorev,deney,metrik,deger,birim,kanit,aciklama
+Z1,Ham veri,Kayit sayisi,100000,olay,Z1_olcek.txt,Gercek veri
+Z1,Ham veri,Veri boyutu,15398203,byte,Z1_olcek.txt,Gercek veri
+Z1,Normal yuk,Olay hizi,200,olay/s,Z1_olcek.txt,Senaryo hedefi
+Z1,Tepe yuk,Olay hizi,800,olay/s,Z1_olcek.txt,Senaryo hedefi
+Z1,Olcekleme,Gunluk olay,17280000,olay,Z1_olcek.txt,Teorik hesap
+Z1,Olcekleme,30 gunluk olay,518400000,olay,Z1_olcek.txt,Teorik hesap
+Z1,Olcekleme,30 gunluk boyut,79.82,GB,Z1_olcek.txt,Teorik hesap
+Z2,JSON,Boyut,14.68,MiB,Z2_parquet.txt,Olculen
+Z2,JSON,Okuma,9.208,s,Z2_parquet.txt,Count testi
+Z2,JSON,Sorgu,1.877,s,Z2_parquet.txt,Olculen
+Z2,Uncompressed,Boyut,4.48,MiB,Z2_parquet.txt,Olculen
+Z2,Uncompressed,Okuma,0.408,s,Z2_parquet.txt,Count testi
+Z2,Uncompressed,Sorgu,0.568,s,Z2_parquet.txt,Olculen
+Z2,Snappy,Boyut,1.82,MiB,Z2_parquet.txt,Olculen
+Z2,Snappy,Okuma,0.560,s,Z2_parquet.txt,Count testi
+Z2,Snappy,Sorgu,0.526,s,Z2_parquet.txt,Olculen
+Z2,Zstd,Boyut,1.00,MiB,Z2_parquet.txt,Olculen
+Z2,Zstd,Okuma,0.284,s,Z2_parquet.txt,Count testi
+Z2,Zstd,Sorgu,0.342,s,Z2_parquet.txt,Olculen
+Z2,Zstd,Alan tasarrufu,93.17,%,Z2_parquet.txt,JSON referansi
+Z2,Gzip,Boyut,1.13,MiB,Z2_gzip.txt,Ayri calisma
+Z2,Gzip,Yazma,8.068,s,Z2_gzip.txt,Ayri calisma
+Z2,Gzip,Okuma,0.869,s,Z2_gzip.txt,Count testi
+Z2,Gzip,Sorgu,1.612,s,Z2_gzip.txt,Ayri calisma
+Z2,Gzip,Alan tasarrufu,92.32,%,Z2_gzip.txt,JSON referansi
+Z2,Projection,Tam sutun sayisi,8,sutun,explain-Z2-pushdown.txt,ReadSchema
+Z2,Projection,Secilen sutun sayisi,3,sutun,explain-Z2-pushdown.txt,ReadSchema
+Z2,Predicate,Sonuc kayit sayisi,15888,olay,explain-Z2-pushdown.txt,Filtre sonucu
+Z2,Pushdown acik,Sorgu suresi,4.349,s,explain-Z2-pushdown.txt,Tek olcum
+Z2,Pushdown kapali,Sorgu suresi,0.785,s,explain-Z2-pushdown.txt,Tek olcum
+Z3,Siparis ID,Skew orani,1.014,oran,Z3_skew.txt,8 partition
+Z3,Magaza ID,Skew orani,1.436,oran,Z3_skew.txt,8 partition
+Z3,Urun ID,Skew orani,1.990,oran,Z3_skew.txt,8 partition
+Z3,Tarih,Skew orani,2.698,oran,Z3_skew.txt,8 partition
+Z3,Salting,Skew orani,2.326,oran,Z3_skew.txt,8 partition
+Z3,Temizleme,Kirli kayit,201,olay,Z3_temizleme_idempotency.txt,Olculen
+Z3,Temizleme,Tekrar kayit,195,olay,Z3_temizleme_idempotency.txt,Olculen
+Z3,Temizleme,Temiz kayit,99604,olay,Z3_temizleme_idempotency.txt,Olculen
+Z4,Flat,Dosya sayisi,8,dosya,Z4_dosya_duzeni.txt,Olculen
+Z4,Flat,Boyut,1.4773,MiB,Z4_dosya_duzeni.txt,Olculen
+Z4,Flat,Tarih sorgusu,0.731,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Flat,Magaza sorgusu,0.370,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Tarih partition,Dosya sayisi,14,dosya,Z4_dosya_duzeni.txt,Olculen
+Z4,Tarih partition,Boyut,1.3434,MiB,Z4_dosya_duzeni.txt,Olculen
+Z4,Tarih partition,Tarih sorgusu,0.223,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Tarih partition,Magaza sorgusu,0.230,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Magaza partition,Dosya sayisi,20,dosya,Z4_dosya_duzeni.txt,Olculen
+Z4,Magaza partition,Boyut,1.3568,MiB,Z4_dosya_duzeni.txt,Olculen
+Z4,Magaza partition,Tarih sorgusu,0.709,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Magaza partition,Magaza sorgusu,0.325,s,Z4_dosya_duzeni.txt,Olculen
+Z4,Compaction once,Dosya sayisi,140,dosya,Z4_compaction.txt,Olculen
+Z4,Compaction sonra,Dosya sayisi,14,dosya,Z4_compaction.txt,Olculen
+Z4,Compaction once,Boyut,1.7124,MiB,Z4_compaction.txt,Olculen
+Z4,Compaction sonra,Boyut,1.3607,MiB,Z4_compaction.txt,Olculen
+Z4,Compaction once,Sorgu,0.179,s,Z4_compaction.txt,Olculen
+Z4,Compaction sonra,Sorgu,0.131,s,Z4_compaction.txt,Olculen
+Z5,SortMergeJoin,Deneme 1,0.579,s,explain-Z5-join.txt,Cache kullanildi
+Z5,SortMergeJoin,Deneme 2,0.561,s,explain-Z5-join.txt,Cache kullanildi
+Z5,SortMergeJoin,Deneme 3,0.674,s,explain-Z5-join.txt,Cache kullanildi
+Z5,BroadcastJoin,Deneme 1,0.316,s,explain-Z5-join.txt,Cache kullanildi
+Z5,BroadcastJoin,Deneme 2,0.356,s,explain-Z5-join.txt,Cache kullanildi
+Z5,BroadcastJoin,Deneme 3,0.439,s,explain-Z5-join.txt,Cache kullanildi
+Z5,Join,Performans katsayisi,1.634,oran,explain-Z5-join.txt,Olculen
+Z5,SortMergeJoin,Shuffle Write,985.5,KiB,spark-ui-sortmerge.png,Job 22 yaklasik
+Z5,BroadcastJoin,Shuffle Write,532,byte,spark-ui-broadcast.png,Job 25
+Z5,Batch,Net satis,265644484.81,TL,Z5_batch_analiz.txt,Sentetik veri
+Z5,Batch,Brut kar,97910161.77,TL,Z5_batch_analiz.txt,Sentetik veri
+Z6,MongoDB,Belge sayisi,543,belge,Z6_servis_mongo.txt,5 koleksiyon
+Z6,Top10 indeks once,p99,2.101,ms,Z6_servis_mongo.txt,Olculen
+Z6,Top10 indeks sonra,p99,1.494,ms,Z6_servis_mongo.txt,Olculen
+Z6,Kategori indeks once,p99,1.714,ms,Z6_servis_mongo.txt,Olculen
+Z6,Kategori indeks sonra,p99,1.518,ms,Z6_servis_mongo.txt,Olculen
+Z7,Delta,Son version,4,version,Z7_delta.txt,Time travel tablosu
+Z7,Atomicity,Planli kesinti,25,s,Z7_atomicity_ozet.txt,Yazma baslangicindan sonra
+Z7,Atomicity,Delta eski kayit,100000,olay,Z7_atomicity_delta_kontrol.txt,Kesinti sonrasi
+Z7,Atomicity,Delta yeni kayit,0,olay,Z7_atomicity_delta_kontrol.txt,Kesinti sonrasi
+Z7,Atomicity,Delta version,0,version,Z7_atomicity_delta_kontrol.txt,Eski snapshot korundu
+Z8,Normal yuk,Girdi,12000,olay,Z8_spark_performans_v2.txt,Olculen
+Z8,Normal yuk,Isleme hizi,270.76,olay/s,Z8_spark_performans_v2.txt,Agirlikli
+Z8,Normal yuk,Ortalama batch,6331.43,ms,Z8_spark_performans_v2.txt,Olculen
+Z8,Normal yuk,Son lag,0,olay,Z8_spark_performans_v2.txt,Olculen
+Z8,Tepe yuk,Girdi,48000,olay,Z8_spark_tepe.txt,Olculen
+Z8,Tepe yuk,Isleme hizi,903.39,olay/s,Z8_spark_tepe.txt,Agirlikli
+Z8,Tepe yuk,Ortalama batch,7590.43,ms,Z8_spark_tepe.txt,Olculen
+Z8,Tepe yuk,Son lag,0,olay,Z8_spark_tepe.txt,Olculen
+Z8,Watermark 1%,Gonderilen,36000,olay,Z8_watermark_karsilastirma.txt,Producer parametresi
+Z8,Watermark 1%,Cikti,36000,olay,Z8_watermark_01_cikti.txt,Flush sonrasi
+Z8,Watermark 1%,Kayip,0,%,Z8_watermark_karsilastirma.txt,Flush sonrasi
+Z8,Watermark 30%,Gonderilen,36000,olay,Z8_watermark_karsilastirma.txt,Producer parametresi
+Z8,Watermark 30%,Cikti,36000,olay,Z8_watermark_30_cikti.txt,Flush sonrasi
+Z8,Watermark 30%,Kayip,0,%,Z8_watermark_karsilastirma.txt,Flush sonrasi
+Z8,Top10,Sonuc sayisi,10,urun,Z8_top10_kontrol.txt,Kontrollu test
+Z8,Top10,Gecikme,20.865,s,Z8_top10.txt,Son olay referansi
+Z8,Stok alarm,Alarm sayisi,3,alarm,Z8_stok_alarm_kontrol.txt,Kontrollu test
+Z8,Stok alarm,Kafka gecikme maksimum,21.679,s,Z8_stok_alarm.txt,Son alarm yazimi haric
+Z8,Stok alarm,Event gecikme maksimum,21.680,s,Z8_stok_alarm.txt,Son alarm yazimi haric
+Z9,Dashboard,Yenileme araligi,10,s,Z9_dashboard_ozet.txt,Yapilandirma
+Z9,Dashboard,Canli batch minimum gecikme,8.572,s,Z9_dashboard_akis_v4.txt,Akis olcumu
+Z9,Dashboard,Canli batch maksimum gecikme,31.330,s,Z9_dashboard_akis_v4.txt,Akis olcumu
+Z9,Dashboard,Backlog gecikme,516.640,s,Z9_dashboard_akis_v4.txt,SLA basarisiz
+Z10,Veri kalitesi,Kirli kayit orani,0.201,%,Z10_veri_kalitesi.txt,Olculen
+Z10,Veri kalitesi,Tekrar kayit orani,0.195,%,Z10_veri_kalitesi.txt,Olculen
+Z10,Veri kalitesi,Temiz kayit orani,99.604,%,Z10_veri_kalitesi.txt,Olculen
+Z11,Kafka kesinti,Stop start suresi,37.4096,s,kirilma-deneyi-kafka.txt,Komut suresi
+Z11,Kafka kesinti,Gonderilen,60000,olay,kirilma-deneyi-uretici.txt,Producer sayaci
+Z11,Kafka kesinti,Spark girdi,60000,olay,kirilma-deneyi-spark.txt,Olculen
+Z11,Kafka kesinti,Ortalama batch,9700.67,ms,kirilma-deneyi-spark.txt,Olculen
+Z11,Kafka kesinti,Maksimum batch,59166,ms,kirilma-deneyi-spark.txt,Olculen
+Z11,Kafka kesinti,Son lag,0,olay,kirilma-deneyi-spark.txt,Olculen
+Z11,Kafka kesinti,Son cikti,60000,olay,kirilma-deneyi-s3-final.txt,Flush sonrasi
+Z11,Kafka kesinti,Kayip,0,%,kirilma-deneyi-s3-final.txt,Kontrollu deney

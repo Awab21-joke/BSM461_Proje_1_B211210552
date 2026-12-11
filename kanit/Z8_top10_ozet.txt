@@ -1,0 +1,70 @@
+﻿Z8 - AKIS SORUSU 1: DAKIKALIK TOP10 URUN
+============================================================
+Grup: B211210552
+Senaryo: satis
+Run ID: e9f08845b448
+
+Soru:
+Her dakika satis tutarina gore en cok satan
+10 urun hangileridir?
+
+Yontem:
+Kafka partition: 3
+Kafka key: urun_id
+Spark shuffle partition: 8
+Window: 1 dakika
+Watermark: 2 dakika
+Trigger: 10 saniye
+Output mode: update
+Depolama: S3 Parquet
+
+Test sonuclari:
+Gonderilen olay: 12
+Kafka teslim onayi: 12
+Guncellenen kayit: 12
+Pencere sayisi: 1
+Top10 kayit sayisi: 10
+
+Beklenen urunler:
+12, 11, 10, 9, 8, 7, 6, 5, 4, 3
+
+Gercek urunler:
+12, 11, 10, 9, 8, 7, 6, 5, 4, 3
+
+Toplam satis: 7800 TL
+Top10 satis toplami: 7500 TL
+
+Kafka-cevap gecikmesi: 20.865 saniye
+Olay-cevap gecikmesi: 20.865 saniye
+SLA siniri: 120 saniye
+Olculen SLA: BASARILI
+
+Top10 kayit kontrolu: BASARILI
+Urun siralama kontrolu: BASARILI
+Satis tutari kontrolu: BASARILI
+Pencere kontrolu: BASARILI
+S3 cikti kontrolu: BASARILI
+
+Sinirlamalar:
+Test 12 kontrollu satis olayi ile yapilmistir.
+Normal ve tepe yuk altinda Top10 SLA olculmemistir.
+Batch suresi 22.342 saniyedir.
+10 saniyelik trigger suresi asilmistir.
+Update modu erken ve degisebilir sonuc uretir.
+Gec gelen olaylar siralamayi degistirebilir.
+Driver bellegindeki siralama durumu yeniden
+baslatma sonrasinda otomatik kurtarilmaz.
+Gecikme olcumu en yeni olaya dayanmaktadir.
+S3 yazim suresi olcume dahildir.
+
+Checkpoint:
+s3a://islenmis/_checkpoint/z8_top10/e9f08845b448/
+
+Cikti:
+s3a://islenmis/z8/top10/e9f08845b448/batch_1/
+
+Kanit dosyalari:
+Z8_top10.txt
+Z8_top10_uretici.txt
+Z8_top10_kontrol.txt
+============================================================

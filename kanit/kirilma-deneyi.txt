@@ -1,0 +1,321 @@
+﻿============================================================
+Z11 - KIRILMA NOKTALARI VE KIRILMA DENEYI
+============================================================
+
+Grup: B211210552
+Senaryo: satis
+Deney tarihi: 07.12.2026
+
+1. KIRILMA NOKTALARI
+------------------------------------------------------------
+
+Kirilma Noktasi 1: Kafka Broker Kesintisi
+
+Tetikleyen:
+Tek Kafka brokerinin durmasi veya ag baglantisinin kesilmesi.
+
+Belirti:
+Producer disconnect, connection refused ve coordinator
+uyarilari; geciken mikro-batch islemleri ve birikebilen lag.
+
+Mevcut onlem:
+Producer acks=all, idempotence ve yeniden deneme mekanizmasi.
+Spark checkpoint kullanimi.
+
+Onerilen cozum:
+Uretim ortaminda 3 Kafka brokeri, replication factor=3,
+min.insync.replicas=2 ve kalici Kafka log depolamasi.
+Producer delivery callback ve hata takibi eklenmelidir.
+
+Durum: Gercek deney ile test edildi.
+
+
+Kirilma Noktasi 2: Spark Streaming Kesintisi
+
+Tetikleyen:
+Spark driver veya container kapanmasi, bellek yetersizligi
+veya islem hatasi.
+
+Belirti:
+Batch ilerlemesinin durmasi, Kafka lag artisi ve
+S3 ciktilarinin guncellenmemesi.
+
+Mevcut onlem:
+S3 uzerinde checkpoint, Kafka offset ve state saklama.
+
+Onerilen cozum:
+Ayni checkpoint ile yeniden baslatma, otomatik restart,
+kaynak izleme ve alarm mekanizmasi.
+
+Durum:
+Checkpoint ile yeniden baslatma ve state kurtarma
+dogrulandi. Bu deneyde Spark zorla sonlandirilmadi.
+
+
+Kirilma Noktasi 3: S3 Depolama Kesintisi
+
+Tetikleyen:
+SeaweedFS servisinin durmasi, disk dolmasi veya ag kesintisi.
+
+Belirti:
+Parquet yazma hatalari, checkpoint commit hatalari,
+batch surelerinin artmasi ve sorgunun durabilmesi.
+
+Onerilen cozum:
+Yedekli depolama, kapasite izleme, yeniden deneme,
+checkpoint yedekleme ve depolama saglik kontrolleri.
+
+Durum:
+Teorik olarak analiz edildi. Bu deneyde S3 durdurulmadi.
+
+
+Kirilma Noktasi 4: Asiri Yuk ve Veri Birikmesi
+
+Tetikleyen:
+Olay hizinin Spark isleme kapasitesini asmasi.
+
+Belirti:
+Kafka lag artisi, mikro-batch suresinin trigger
+suresini asmasi ve SLA ihlali.
+
+Onerilen cozum:
+Kafka partition sayisini ve Spark kaynaklarini
+artirmak, batch surelerini ve lag degerlerini izlemek.
+
+Durum:
+Z8 normal ve tepe yuk deneylerinde incelendi.
+
+
+2. GERCEK KIRILMA DENEYI
+------------------------------------------------------------
+
+Deney: Kafka brokerinin veri akisi devam ederken durdurulmasi
+ve yeniden baslatilmasi.
+
+Kafka topic: satislar-kirilma
+Partition sayisi: 3
+Replication factor: 1
+
+Producer hedef hizi: 200 olay/s
+Producer suresi: 300 saniye
+Toplam uretilen olay: 60000
+
+Kirli veri orani: 0
+Tekrar veri orani: 0
+Gec veri orani: 0
+
+Spark trigger: 10 saniye
+Window: 1 dakika
+Watermark: 2 dakika
+Output mode: Append
+
+Run ID: 37a659905983
+
+Kafka durdurma komutu baslangici:
+2026-12-07 19:27:11.192 +03:00
+
+Kafka baslatma komutu bitisi:
+2026-12-07 19:27:48.602 +03:00
+
+Planlanan bekleme: 30 saniye
+Komutlar arasindaki toplam sure: 37.41 saniye
+
+Not:
+37.41 saniye kesin servis kesinti suresi degildir.
+Durdurma, bekleme ve baslatma komutlarini kapsar.
+
+Kafka yeniden baslatildiktan sonra healthy durumuna dondu.
+
+Producer tarafinda gozlenen belirtiler:
+- Disconnect
+- Connection refused
+- Coordinator load in progress
+- Gecici DNS cozumleme hatalari
+
+Spark tarafinda gozlenen belirtiler:
+- ProcessingTimeExecutor falling behind uyarilari
+- Mikro-batch surelerinde artis
+
+Tum Spark uyarilarinin yalnizca Kafka kesintisinden
+kaynaklandigi iddia edilmemektedir.
+
+
+3. KAFKA OFFSET DOGRULAMASI
+------------------------------------------------------------
+
+Partition 0: 15015
+Partition 1: 24636
+Partition 2: 20349
+
+Toplam: 60000
+
+Baslangic offsetleri: 0, 0, 0
+
+Producer olay sayisi: 60000
+Kafka offset farki: 60000
+Spark input sayisi: 60000
+
+Son Kafka lag: 0
+
+
+4. SPARK PERFORMANS SONUCLARI
+------------------------------------------------------------
+
+Toplam input: 60000
+Veri iceren batch sayisi: 27
+Ortalama input rows/s: 188.38
+Ortalama processed rows/s: 296.68
+Agirlikli processed rows/s: 229.08
+Maksimum processed rows/s: 1726.62
+
+Ortalama batch suresi: 9700.67 ms
+Maksimum batch suresi: 59166 ms
+Toplam islem suresi: 261.92 saniye
+
+Son Kafka lag: 0
+Watermark dropped: 0
+Duplicate dropped: 0
+
+
+5. NORMAL DURUM ILE KARSILASTIRMA
+------------------------------------------------------------
+
+Z8 normal yuk:
+Ortalama batch suresi: 6331.43 ms
+Maksimum batch suresi: 7374 ms
+
+Z11 kirilma deneyi:
+Ortalama batch suresi: 9700.67 ms
+Maksimum batch suresi: 59166 ms
+
+Ortalama batch suresi artisi: yaklasik %53.2
+Maksimum batch suresi: yaklasik 8.02 kat
+
+Not:
+Deneylerin sureleri ve olay sayilari farklidir.
+Bu nedenle karsilastirma betimseldir ve kesin bir
+nedensellik analizi olarak degerlendirilmemelidir.
+
+
+6. CHECKPOINT VE S3 CIKTI DOGRULAMASI
+------------------------------------------------------------
+
+Checkpoint:
+s3a://islenmis/_checkpoint/z8_watermark/37a659905983/
+
+Cikti:
+s3a://islenmis/z8/watermark/37a659905983/
+
+Ilk S3 kontrolu:
+
+Cikti satir sayisi: 1456
+Toplam olay sayisi: 31000
+Henuz ciktiya yansimayan olay: 29000
+Cikti orani: %51.6667
+
+Append output mode nedeniyle kapanmamis zaman pencereleri
+bulunmaktadir. Bu fark dogrudan veri kaybi sayilmamistir.
+
+Spark ayni checkpoint ile yeniden baslatilmistir.
+
+Kurtarilan batch ID: 29
+Onceki watermark: 2026-12-07 16:29:25.021 UTC
+
+Iki sentetik WM-FLUSH olayi gonderilerek watermark
+ilerletilmistir.
+
+Flush input: 2
+Son batch ID: 31
+Yeni watermark: 2026-12-07 17:07:01.138 UTC
+
+Flush olaylari orijinal olay sayimina dahil edilmemistir.
+
+Son S3 kontrolu:
+
+Cikti satir sayisi: 2883
+Toplam olay sayisi: 60000
+Henuz ciktiya yansimayan olay: 0
+Cikti orani: %100
+
+Son Kafka lag: 0
+Watermark dropped: 0
+Duplicate dropped: 0
+
+Gozlenen sayisal kayip orani: %0
+Senaryo kayip siniri: %0.1
+
+Kayip siniri sonucu: BASARILI
+
+
+7. TESLIM GARANTISI VE SINIRLAMALAR
+------------------------------------------------------------
+
+Kafka broker kesintisinden sonra sistem toparlanmistir.
+Orijinal 60000 olay Spark tarafindan okunmus ve S3
+toplam olay sayiminda 60000 olarak dogrulanmistir.
+
+Bu deneyde sayisal veri kaybi gozlenmemistir.
+
+Ancak tek broker ve replication factor=1 nedeniyle
+Kafka disk kaybi veya kalici broker kaybina karsi
+yuksek erisilebilirlik garantisi bulunmamaktadir.
+
+Producer sayaci tek basina teslim garantisi degildir.
+Kafka offset ve S3 cikti sayimlari ek kanit olarak
+kullanilmistir.
+
+Toplam sayilarin esit olmasi tek basina olay bazinda
+uctan uca exactly-once garantisini ispatlamaz.
+
+Sentetik flush olaylari sadece olay sayimindan
+haric tutulmustur. Diger parasal ve stok toplamlari
+bu test olaylarindan etkilenebilir.
+
+Flush islemi kontrollu bir dogrulama teknigidir.
+Normal uretim akisinda gelecek zamanli olaylar
+gonderilmesi onerilmemektedir.
+
+Bu deney, 120 saniyelik alarm SLA'sini kesinti boyunca
+dogrudan olcmemistir. SLA basarisi iddia edilmemektedir.
+
+S3 kesintisi ve kalici Kafka disk kaybi test edilmemistir.
+
+
+8. KANIT DOSYALARI
+------------------------------------------------------------
+
+kanit/kirilma-deneyi-kafka.txt
+kanit/kirilma-deneyi-uretici.txt
+kanit/kirilma-deneyi-spark.txt
+kanit/kirilma-deneyi-offsets.txt
+kanit/kirilma-deneyi-hatalar.txt
+kanit/kirilma-deneyi-s3.txt
+kanit/kirilma-deneyi-flush.txt
+kanit/kirilma-deneyi-flush-uretici.txt
+kanit/kirilma-deneyi-s3-final.txt
+
+Kontrol kodu:
+is/kirilma_kontrol.py
+
+Streaming kodu:
+is/akis_watermark_test.py
+
+
+9. SONUC
+------------------------------------------------------------
+
+Kafka kesintisi gecici performans dususune neden
+olabilecek bir kirilma noktasi olarak incelenmistir.
+
+Sistem broker yeniden baslatildiktan sonra toparlanmis,
+Kafka lag sifira inmis ve checkpoint korunmustur.
+
+Zaman pencereleri kapatildiktan sonra 60000 orijinal
+olayin tamami S3 olay sayiminda dogrulanmistir.
+
+Bu kontrollu deneyde gozlenen sayisal kayip %0 olup
+senaryonun %0.1 kayip siniri karsilanmistir.
+
+============================================================
+Z11 KIRILMA DENEYI TAMAMLANDI
+============================================================

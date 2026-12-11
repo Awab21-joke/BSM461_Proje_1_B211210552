@@ -1,0 +1,57 @@
+﻿Z10 - VERI KALITESI DEGERLENDIRMESI
+Grup: B211210552
+Senaryo: Satis
+
+Ham kayit sayisi: 100000
+
+Hata turu;Kayit sayisi;Oran;Islem
+Olay zamani;0;%0.000;Islem gerekmedi
+Siparis ID;32;%0.032;Ayristirma
+Magaza ID;35;%0.035;Ayristirma
+Urun ID;37;%0.037;Ayristirma
+Adet;50;%0.050;Ayristirma
+Birim fiyat;28;%0.028;Ayristirma
+Olay turu;19;%0.019;Ayristirma
+Tekrarli kayit;195;%0.195;Tekrar kaldirma
+
+Toplam kirli kayit: 201
+Birden fazla hata iceren kayit: 0
+Gecerli kayit: 99799
+Tekrarli kayit: 195
+Temiz benzersiz kayit: 99604
+
+Temiz veri orani: %99.604
+Kirli veri orani: %0.201
+Tekrar orani: %0.195
+
+Temiz veri olay dagilimi:
+Satis: 89776
+Iade: 3968
+Stok girisi: 5860
+
+Kirli kayitlar silinmemis, ayri bir S3 Parquet
+alaninda saklanmistir.
+
+Gecerli kayitlar arasindaki tam satir tekrarlarinin
+fazlaliklari kaldirilmistir.
+
+Temiz veri ZSTD Parquet formatinda saklanmistir.
+
+S3 temiz kayit kontrolu: BASARILI
+S3 kirli kayit kontrolu: BASARILI
+Toplam kayit dengesi: BASARILI
+
+BULGU:
+Ham verinin %99.604'u uygulanan kalite kurallarini
+saglayan benzersiz kayitlardan olusmaktadir.
+En sik gorulen hata eksik adet alanidir.
+
+SINIRLAMALAR:
+Kalite orani uygulanan kurallara dayanmaktadir.
+Tum olasi veri kalitesi sorunlarini kapsamaz.
+Eksik JSON alanlari ile acik null degerler
+ayri ayri olculmemistir.
+S3 dogrulamasi kayit sayilarina dayanmaktadir.
+
+Kanit: Z10_veri_kalitesi.txt
+Kod: is/veri_kalitesi.py

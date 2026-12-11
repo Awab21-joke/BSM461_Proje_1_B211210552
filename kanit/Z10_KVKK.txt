@@ -1,0 +1,89 @@
+﻿Z10 - KVKK VE KISISEL VERILERIN KORUNMASI
+Grup: B211210552
+Senaryo: Satis
+
+1. VERI SETININ NITELIGI
+
+Projede sentetik satis, iade ve stok girisi
+verileri kullanilmaktadir.
+
+Gercek musteri bilgileri kullanilmamaktadir.
+Olay semasinda ad, soyad, telefon, e-posta,
+TC kimlik numarasi, IP adresi ve kredi karti
+bilgileri bulunmamaktadir.
+
+2. KISISEL VERI RISKLERI
+
+Siparis ID ve olay zamani, gercek bir sistemde
+musteri bilgileriyle birlestirilirse dolayli
+kimlik tespiti riski olusturabilir.
+
+Mevcut projede siparis ID sentetik olarak
+uretilmektedir ve gercek kisilerle baglantili
+degildir.
+
+3. VERI MINIMIZASYONU
+
+Analiz icin gerekli olmayan kisisel bilgiler
+toplanmamalidir.
+
+Musteri kimligi, telefon, adres ve odeme
+bilgileri analiz sistemine aktarilmamalidir.
+
+Gercek sistemde gerekli kimlik alanlari
+takma adlandirma veya maskeleme ile korunmalidir.
+
+4. SAKLAMA POLITIKASI
+
+Senaryo geregi ham veri saklama hedefi 30 gundur.
+
+Saklama suresi dolan veriler kontrollu olarak
+silinmelidir.
+
+Kirli veri alanlari da ayni veri koruma
+kurallarina tabi olmalidir.
+
+5. ERISIM VE GUVENLIK
+
+Uretim ortaminda uygulanmasi gereken onlemler:
+
+- Rol tabanli erisim kontrolu.
+- En az yetki ilkesi.
+- Aktarim sirasinda TLS sifreleme.
+- Depolanan verilerin sifrelenmesi.
+- Erisim kayitlarinin denetlenmesi.
+- Guvenli parola ve anahtar yonetimi.
+- Saklama suresi sonunda guvenli silme.
+
+6. DASHBOARD GIZLILIGI
+
+Dashboard urun, magaza, kategori, satis,
+kar ve stok gibi analiz sonuclarini gosterir.
+
+Gercek musteri kimligi gosterilmez.
+
+7. MEVCUT SISTEMIN SINIRLAMALARI
+
+Proje yerel Docker egitim ortaminda calismaktadir.
+
+Uretim seviyesinde sifreleme, erisim kontrolu
+ve otomatik veri silme mekanizmalari bu
+calismada dogrulanmamistir.
+
+30 gunluk saklama hedefi, otomatik silme
+mekanizmasinin uygulandigi anlamina gelmez.
+
+Bu belge teknik bir KVKK risk degerlendirmesidir.
+Tam hukuki uyumluluk iddiasi tasimaz.
+
+8. SONUC
+
+Sentetik veri kullanimi ve veri minimizasyonu
+sayesinde mevcut analiz veri setindeki kisisel
+veri riski dusuktur.
+
+Gercek verilerle uretim ortamina gecilmesi
+durumunda ek teknik ve idari tedbirler
+uygulanmalidir.
+
+Hukuki referans: 6698 sayili KVKK.
